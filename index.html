@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#DCE8F6" />
   <title>SafeWave 3D · Mô phỏng hệ thống 3–6 ESP32-S3 dò té ngã</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='%23F4F8FD' stroke='%231668E3' stroke-width='2.5'/%3E%3Cpath d='M16 18L32 14L25 34Z' fill='none' stroke='%231668E3' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='18' r='3.2' fill='%231668E3'/%3E%3Ccircle cx='32' cy='14' r='3.2' fill='%23059669'/%3E%3Ccircle cx='25' cy='34' r='3.2' fill='%23D97706'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='sw-logo-grad' x1='8' y1='6' x2='40' y2='42' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='#38bdf8'/%3E%3Cstop offset='55%25' stop-color='#22d3ee'/%3E%3Cstop offset='100%25' stop-color='#34d399'/%3E%3C/linearGradient%3E%3ClinearGradient id='sw-shield-fill' x1='24' y1='4' x2='24' y2='44' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='#123052' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='#071526' stop-opacity='0.98'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 3.5L40.5 10.2V23.2C40.5 33.4 33.4 41.3 24 44.5C14.6 41.3 7.5 33.4 7.5 23.2V10.2L24 3.5Z' fill='url(#sw-shield-fill)' stroke='url(#sw-logo-grad)' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M31.2 13.8C33.8 15.2 35.4 17.8 35.6 20.6' stroke='#38bdf8' stroke-width='1.6' stroke-linecap='round' opacity='0.62'/%3E%3Cpath d='M16.8 34.2C14.2 32.8 12.6 30.2 12.4 27.4' stroke='#34d399' stroke-width='1.6' stroke-linecap='round' opacity='0.62'/%3E%3Cpath d='M30.5 16.4C29.1 13.9 26.3 12.8 23.1 13.1C19.2 13.5 16.8 15.8 16.8 18.6C16.8 21.8 19.6 23.0 24.0 24.1C28.6 25.2 31.3 26.7 31.3 30.1C31.3 33.4 28.4 35.8 24.1 35.9C20.5 36.0 17.9 34.6 16.6 32.1' stroke='url(#sw-logo-grad)' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='8.2' r='1.7' fill='#38bdf8'/%3E%3Ccircle cx='12.2' cy='31.5' r='1.5' fill='#34d399'/%3E%3Ccircle cx='35.8' cy='16.5' r='1.5' fill='#38bdf8'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-top: #E9F2FB;
@@ -128,6 +128,27 @@
     .pill-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.72); }
     .pill-btn.is-active { background: var(--blue); color: #FFFFFF; box-shadow: 0 4px 12px rgba(22, 104, 227, 0.30); }
     .pill-btn.is-soft-active { background: #FFFFFF; color: var(--blue); box-shadow: 0 2px 8px rgba(19, 34, 56, 0.08); }
+    .pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .layout-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231668E3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 11px 8px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 30px 8px 13px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 8px rgba(19, 34, 56, 0.08);
+      cursor: pointer;
+      max-width: 230px;
+      text-overflow: ellipsis;
+    }
+    .layout-select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
     .icon-btn {
       width: 34px;
@@ -234,7 +255,8 @@
       transition: transform 0.32s cubic-bezier(.2,.9,.3,1.2);
     }
     .push-banner.is-visible { transform: translate(-50%, 0); }
-    .push-ico { width: 34px; height: 34px; border-radius: 10px; background: var(--tg); display: grid; place-items: center; font-size: 17px; flex-shrink: 0; }
+    .push-ico { width: 36px; height: 36px; border-radius: 10px; background: #0B1A2E; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45); }
+    .push-ico svg { width: 30px; height: 30px; display: block; }
     .push-title { font-size: 12px; font-weight: 800; opacity: 0.85; }
     .push-text { font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
 
@@ -536,6 +558,7 @@
       .tool-btn { padding: 0 10px; }
     }
     @media (max-width: 640px) {
+      .layout-select { max-width: 170px; font-size: 12px; padding: 7px 26px 7px 11px; }
       .hide-sm { display: none !important; }
       .top-bar { justify-content: center; gap: 6px; }
       .top-group { justify-content: center; }
@@ -569,9 +592,8 @@
           <button class="pill-btn is-active" id="btn-view-3d" type="button">3D</button>
           <button class="pill-btn" id="btn-view-top" type="button">Top View</button>
         </div>
-        <div class="pill-group" role="group" aria-label="Chọn phòng">
-          <button class="pill-btn is-soft-active" id="btn-room-bedroom" type="button">Phòng ngủ</button>
-          <button class="pill-btn" id="btn-room-bathroom" type="button">Nhà vệ sinh</button>
+        <div class="pill-group" role="group" aria-label="Chọn bố trí">
+          <select class="layout-select" id="layout-select" aria-label="Chọn bố trí nhà / phòng"></select>
         </div>
         <div class="pill-group" role="group" aria-label="Số bo ESP32-S3">
           <button class="pill-btn is-soft-active" id="btn-n3" type="button">3 bo</button>
@@ -595,7 +617,7 @@
 
   <!-- ===== Push notification ===== -->
   <div class="push-banner" id="push-banner" role="status">
-    <div class="push-ico">✈</div>
+    <div class="push-ico" role="img" aria-label="Logo SafeWave"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="push-logo-grad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#34d399"/></linearGradient><linearGradient id="push-shield-fill" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#123052" stop-opacity="0.95"/><stop offset="100%" stop-color="#071526" stop-opacity="0.98"/></linearGradient></defs><path d="M24 3.5L40.5 10.2V23.2C40.5 33.4 33.4 41.3 24 44.5C14.6 41.3 7.5 33.4 7.5 23.2V10.2L24 3.5Z" fill="url(#push-shield-fill)" stroke="url(#push-logo-grad)" stroke-width="2.2" stroke-linejoin="round"/><path d="M31.2 13.8C33.8 15.2 35.4 17.8 35.6 20.6" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/><path d="M16.8 34.2C14.2 32.8 12.6 30.2 12.4 27.4" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/><path d="M30.5 16.4C29.1 13.9 26.3 12.8 23.1 13.1C19.2 13.5 16.8 15.8 16.8 18.6C16.8 21.8 19.6 23.0 24.0 24.1C28.6 25.2 31.3 26.7 31.3 30.1C31.3 33.4 28.4 35.8 24.1 35.9C20.5 36.0 17.9 34.6 16.6 32.1" stroke="url(#push-logo-grad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8.2" r="1.7" fill="#38bdf8"/><circle cx="12.2" cy="31.5" r="1.5" fill="#34d399"/><circle cx="35.8" cy="16.5" r="1.5" fill="#38bdf8"/></svg></div>
     <div>
       <div class="push-title">Telegram · SafeWave Bot</div>
       <div class="push-text" id="push-text"></div>
@@ -714,6 +736,15 @@
           <div class="set-label">Thử nhiễu sinh hoạt<small>Gõ nhẹ mặt bàn đặt 1 bo: nhiều bo sẽ loại nhiễu, chạy 1 bo dễ báo giả</small></div>
           <div class="calib-row"><button class="act-btn" id="btn-tap2" type="button">Gõ bàn tại bo đang chọn</button><button class="act-btn" id="btn-clear" type="button">Xóa nhật ký &amp; tin nhắn</button></div>
         </div>
+        <div class="calib-box">
+          <div class="set-label">Cấu hình bố trí (JSON)<small id="layout-source">Đang nạp…</small></div>
+          <div class="calib-row">
+            <button class="act-btn primary" id="btn-layout-export" type="button">Xuất bố trí hiện tại</button>
+            <button class="act-btn" id="btn-layout-import" type="button">Mở tệp JSON</button>
+            <input type="file" id="layout-file" accept=".json,application/json" hidden />
+          </div>
+          <p class="note">Sau khi kéo thả, bấm "Xuất" để tải tệp .json, chép vào thư mục <b>layouts/</b> và khai báo trong <b>manifest.json</b> để thêm loại nhà/phòng mới (ví dụ phòng bệnh).</p>
+        </div>
       </section>
 
       <section class="tab-pane" data-pane="guide" hidden>
@@ -791,6 +822,14 @@
 
   <div class="hint-toast" id="hint-toast"></div>
 
+  <!-- BUILTIN_LAYOUTS:START — sinh tự động bởi tools/embed_layouts.py từ layouts/*.json, đừng sửa tay -->
+  <script type="application/json" id="builtin-layouts">{"manifest":{"schema":"safewave.manifest/v1","default":"house-small","layouts":[{"id":"house-small","file":"house-small.json"},{"id":"bedroom","file":"bedroom.json"},{"id":"bathroom","file":"bathroom.json"}]},"layouts":{"house-small":{"schema":"safewave.layout/v1","id":"house-small","name":"Nhà nhỏ 1 phòng ngủ","category":"house","description":"Nhà 8,4 × 6,2 m: phòng khách, phòng ngủ, nhà vệ sinh, bếp, hành lang. Router và laptop ở phòng khách; 3 bo ESP32-S3 bố trí để mọi phòng đều có tia CSI đi qua, không bo nào đặt trong nhà vệ sinh.","wallHeight":2.05,"wallThickness":0.1,"camera":{"yaw":-0.62,"pitch":0.7},"site":{"bounds":[-0.9,-0.9,9.3,7.2],"ground":"#C9D9C4","label":"Sân / lối đi quanh nhà","labelAt":[4.2,6.85]},"rooms":[{"id":"living","name":"Phòng khách","type":"living","rect":[0,3.0,8.4,6.2],"floor":"#A3B7CB","monitor":true,"labelAt":[5.4,5.6]},{"id":"bedroom","name":"Phòng ngủ","type":"bedroom","rect":[0,0,3.8,3.0],"floor":"#9EB3C8","monitor":true,"labelAt":[2.75,2.2]},{"id":"bathroom","name":"Nhà vệ sinh","type":"bathroom","rect":[3.8,0,5.8,2.2],"floor":"#94AEC8","monitor":true,"labelAt":[4.6,1.55]},{"id":"hall","name":"Hành lang","type":"hall","rect":[3.8,2.2,5.8,3.0],"floor":"#AFC0D1","monitor":true,"labelAt":[4.8,2.6]},{"id":"kitchen","name":"Bếp","type":"kitchen","rect":[5.8,0,8.4,3.0],"floor":"#A8B9C8","monitor":true,"labelAt":[7.6,2.4]}],"floors":[{"rect":[3.85,0.05,4.85,1.05],"color":"#86A3C0","tile":true,"label":"Khu tắm","labelAt":[4.35,0.78],"labelMaxWidth":0.8}],"walls":[{"from":[0,0],"to":[8.4,0],"openings":[{"type":"window","at":[2.3,3.5],"sill":0.9,"top":1.85},{"type":"window","at":[4.95,5.55],"sill":1.45,"top":1.9},{"type":"window","at":[6.3,7.4],"sill":1.0,"top":1.85}]},{"from":[0,6.2],"to":[8.4,6.2],"openings":[{"type":"door","at":[1.55,2.45],"swing":-1},{"type":"window","at":[4.6,6.6],"sill":0.8,"top":1.85}]},{"from":[0,0],"to":[0,6.2]},{"from":[8.4,0],"to":[8.4,6.2]},{"from":[0,3.0],"to":[8.4,3.0],"openings":[{"type":"door","at":[2.55,3.35],"swing":-1},{"type":"opening","at":[4.2,5.4]},{"type":"opening","at":[6.4,7.6]}]},{"from":[3.8,0],"to":[3.8,3.0]},{"from":[5.8,0],"to":[5.8,3.0]},{"from":[3.8,2.2],"to":[5.8,2.2],"openings":[{"type":"door","at":[3.95,4.7],"swing":-1}]},{"from":[4.85,0.05],"to":[4.85,1.05],"material":"glass","thickness":0.05,"height":1.85}],"furniture":[{"id":"bed","name":"Giường đôi","template":"bed-double","at":[0.3,0.1]},{"id":"nightstand","name":"Tủ đầu giường","template":"nightstand","at":[2.15,0.12]},{"id":"wardrobe","name":"Tủ quần áo","template":"wardrobe","at":[3.12,0.15]},{"id":"shower","name":"Cột sen tắm","template":"shower-column","at":[3.88,0.35],"movable":false},{"id":"toilet","name":"Bồn cầu","template":"toilet","at":[5.12,0.25],"rot":180},{"id":"vanity","name":"Tủ lavabo","template":"vanity","at":[5.14,1.05]},{"id":"mirror","name":"Gương tráng bạc","template":"mirror","at":[5.65,1.15],"movable":false},{"id":"counter","name":"Kệ bếp","template":"kitchen-counter","at":[5.95,0.1]},{"id":"fridge","name":"Tủ lạnh","template":"fridge","at":[7.65,0.85]},{"id":"dining","name":"Bàn ăn","template":"dining-table","at":[6.4,1.65]},{"id":"sofa","name":"Sofa","template":"sofa","at":[0.12,3.65]},{"id":"coffee","name":"Bàn trà","template":"coffee-table","at":[1.45,4.25]},{"id":"tv","name":"Kệ TV","template":"tv-console","at":[2.9,3.75]},{"id":"shoes","name":"Tủ giày","template":"shoe-cabinet","at":[2.6,5.8]},{"id":"desk","name":"Bàn làm việc","template":"desk","at":[7.4,4.2]},{"id":"chair","name":"Ghế làm việc","template":"chair","at":[6.92,4.7]}],"devices":{"router":{"at":[3.1,4.65,1.35],"tip":"Router đặt trên kệ treo phía trên tủ TV, gần tâm căn nhà, để tia CSI tỏa tới cả 3 bo ở phòng ngủ, bếp và phòng khách."},"laptop":{"at":[7.86,4.9],"tip":"Laptop trung tâm đặt trên bàn làm việc ở phòng khách, nhận UDP từ 3 bo qua router."},"nodes":[{"at":[8.26,0.14,1.5],"tip":"M1 – góc bếp phía trên kệ bếp (1,5 m): tia router → M1 cắt chéo hành lang, cửa nhà vệ sinh và bếp."},{"at":[0.14,0.44,1.3],"tip":"M2 – góc phòng ngủ phía trên đầu giường: tia router → M2 cắt qua khu giường, nơi dễ ngã khi bước xuống."},{"at":[8.26,4.64,1.2],"tip":"M3 – tường phòng khách cạnh bàn laptop: phủ phòng khách và lối vào bếp, dây nguồn 5 V đi chung ổ cắm bàn làm việc."},{"at":[8.26,1.64,1.4],"tip":"Bo mở rộng M4 (ý tưởng 6 bo): tường bếp cạnh tủ lạnh, tăng đồng thuận ≥ 2 bo cho bếp và nhà vệ sinh."},{"at":[1.64,0.14,1.3],"tip":"Bo mở rộng M5: tường sau phòng ngủ, tạo tia thứ hai cắt khu giường."},{"at":[8.24,6.06,1.2],"tip":"Bo mở rộng M6: góc trước phòng khách, phủ thêm khu sofa và cửa chính."}]},"outlets":[[0.1,2.3,0.36],[2.1,0.1,0.36],[8.3,0.78,1.05],[8.3,2.2,0.36],[8.3,5.8,0.36]],"person":{"entry":[2.0,5.6],"patrol":[[2.6,3.45],[2.4,4.7],[2.6,3.45],[2.95,3.45],[2.95,2.4],[2.6,1.6],[2.95,2.4],[2.95,3.45],[4.8,3.45],[4.8,2.6],[4.3,1.6],[4.8,2.6],[4.8,3.45],[7.0,3.45],[7.0,2.75],[7.0,3.45],[5.6,4.7],[4.2,3.6]]},"guide":[{"title":"Router và laptop ở phòng khách","body":"Router đặt trên kệ phía trên tủ TV, gần tâm nhà; laptop trên bàn làm việc nhận dữ liệu UDP từ các bo qua router."},{"title":"3 bo phủ mọi phòng","body":"M1 góc bếp, M2 góc phòng ngủ đầu giường, M3 tường phòng khách. Theo mô hình, mỗi phòng có ≥ 82% sàn được ít nhất 1 tia CSI đi qua (cả nhà ≈ 85%)."},{"title":"Giới hạn của 3 bo cho cả căn nhà","body":"Chỉ ≈ 22% sàn có ≥ 2 bo cùng bắt được cú ngã, nên bước đối chiếu chéo yếu. Bật 6 bo để nâng lên ≈ 71% (số liệu từ mô hình giả lập, chưa đo thực tế)."},{"title":"Không đặt thiết bị trong nhà vệ sinh","body":"Không bo nào nằm trong vùng ẩm; tia router → M1 xuyên vách cắt qua nhà vệ sinh. Kéo thử bo ra hành lang và xem \"Bản đồ phủ\"."}]},"bedroom":{"schema":"safewave.layout/v1","id":"bedroom","name":"Phòng ngủ","category":"room","description":"Phòng ngủ đơn 4,2 × 3,8 m giống phòng thử nghiệm SafeWave; vùng xung quanh là hành lang/phòng kế bên để thử đặt thiết bị bên ngoài.","wallHeight":2.05,"wallThickness":0.1,"camera":{"yaw":-0.62,"pitch":0.64},"site":{"bounds":[-0.9,-0.7,5.1,4.8],"ground":"#C3D3E4","label":"Hành lang / phòng kế bên","labelAt":[2.1,4.35]},"rooms":[{"id":"bedroom","name":"Phòng ngủ","type":"bedroom","rect":[0,0,4.2,3.8],"floor":"#9EB3C8","monitor":true,"labelAt":[3.1,2.5]}],"zones":[{"id":"bed","name":"Khu giường","rects":[[0.05,0.05,2.0,2.4]],"labelAt":[1.05,1.45]},{"id":"desk","name":"Khu bàn máy","rects":[[2.55,0.05,4.15,1.7]],"labelAt":[3.35,1.62]},{"id":"center","name":"Trung tâm phòng","rects":[[2.0,0.05,2.55,1.7],[2.0,1.7,4.15,2.8]],"labelAt":[3.05,2.25]},{"id":"rear","name":"Khu phía cửa","rects":[[0.05,2.4,2.0,3.75],[2.0,2.8,4.15,3.75]],"labelAt":[1.7,3.25]}],"floors":[{"rect":[1.98,0.9,3.25,2.35],"color":"#B4C7DA"}],"walls":[{"from":[0,0],"to":[4.2,0],"openings":[{"type":"window","at":[1.15,2.65],"sill":0.72,"top":1.85}]},{"from":[0,3.8],"to":[4.2,3.8],"openings":[{"type":"door","at":[3.08,3.98],"swing":-1}]},{"from":[0,0],"to":[0,3.8]},{"from":[4.2,0],"to":[4.2,3.8]}],"furniture":[{"id":"bed","name":"Giường đôi","template":"bed-double","at":[0.16,0.16]},{"id":"nightstand","name":"Tủ đầu giường","template":"nightstand","at":[2.04,0.16]},{"id":"desk","name":"Bàn máy tính","template":"desk","at":[3.12,0.16]},{"id":"chair","name":"Ghế làm việc","template":"chair","at":[2.66,0.68]},{"id":"wardrobe","name":"Tủ quần áo","template":"wardrobe","at":[0.16,2.46]}],"devices":{"router":{"at":[3.55,1.05,1.25],"tip":"Router gia đình đặt thoáng trên kệ/bàn máy (1,2–1,5 m), không giấu trong hộc kín. Các ESP32-S3 thu CSI thụ động từ khung tin router phát ra."},"laptop":{"at":[3.6,0.7],"tip":"Laptop chạy máy chủ cục bộ đặt trên bàn máy cạnh router."},"nodes":[{"at":[2.12,0.24,1.2],"tip":"Gắn tường cửa sổ cạnh tủ đầu giường (1,1–1,3 m). Dùng adapter 5 V cố định, không dùng pin để tránh sụt áp khi phát UDP."},{"at":[0.24,2.3,1.2],"tip":"Gắn vách trái ngang cuối giường, tạo góc nhìn vuông góc với M1 để bắt biến động pha khi bước xuống giường."},{"at":[2.85,3.56,1.2],"tip":"Gắn tường phía cửa ra vào, khép tam giác phủ trung tâm phòng; bo thứ ba giúp loại nhiễu khi chỉ 1 bo rung."},{"at":[3.96,2.3,1.2],"tip":"Bo mở rộng M4 (ý tưởng 6 bo): tường phải, phủ lối đi giữa bàn máy và cửa."},{"at":[0.24,0.62,1.3],"tip":"Bo mở rộng M5: tường trái phía trên đầu giường, lấp điểm mù khi ngã cạnh đầu giường."},{"at":[1.25,3.56,1.2],"tip":"Bo mở rộng M6: tường trước cạnh tủ quần áo, phủ góc khuất phía sau cửa."}]},"outlets":[[2.66,0.14,0.36],[0.14,2.95,0.36],[2.15,3.66,0.36],[4.06,2.8,0.36],[0.14,1.05,0.36],[1.7,3.66,0.36]],"person":{"entry":[3.5,3.3],"patrol":[[2.25,1.25],[2.45,2.25],[3.05,2.85],[1.85,2.95],[1.45,2.5]]},"guide":[{"title":"Xếp các bo thành tam giác lệch trục","body":"Không đặt 3 ESP32-S3 thẳng hàng. Tam giác M1–M2–M3 giúp mọi hướng ngã đều cắt chéo ít nhất 2 tia CSI."},{"title":"Cao độ 1,1 m – 1,4 m","body":"Lắp ngang tầm hông–ngực để thân người chắn vùng Fresnel giữa router và các bo thu."},{"title":"Cấp nguồn 5 V cố định","body":"Cắm adapter 5 V liên tục gần chân tường. Thực nghiệm SafeWave ghi nhận lỗi rớt mạch chạy theo một cục pin khi đổi chéo."},{"title":"Có thể đặt bo bên ngoài phòng","body":"Sóng 2,4 GHz xuyên vách mỏng; kéo bo ra hành lang để giấu thiết bị, xem lại \"Bản đồ phủ\" sau khi dời."}]},"bathroom":{"schema":"safewave.layout/v1","id":"bathroom","name":"Nhà vệ sinh","category":"room","description":"Nhà vệ sinh 2,8 × 2,6 m. Router và cả 3 bo ESP32-S3 đặt BÊN NGOÀI phòng (hành lang, vách phòng kế bên) để tránh ẩm và an toàn điện; sóng 2,4 GHz xuyên vách vào trong.","wallHeight":2.05,"wallThickness":0.1,"camera":{"yaw":-0.58,"pitch":0.65},"site":{"bounds":[-0.9,-1.1,3.7,3.5],"ground":"#C3D3E4","label":"Hành lang & phòng kế bên","labelAt":[0.35,-0.85]},"rooms":[{"id":"bathroom","name":"Nhà vệ sinh","type":"bathroom","rect":[0,0,2.8,2.6],"floor":"#9EB3C8","monitor":true,"labelAt":[1.9,1.2]}],"zones":[{"id":"door","name":"Lối cửa ra vào","rects":[[1.3,0.05,2.75,0.95]],"labelAt":[2.0,0.6]},{"id":"toilet","name":"Khu bồn cầu","rects":[[0.05,0.05,1.3,1.36]],"labelAt":[0.95,1.05]},{"id":"shower","name":"Khu tắm ướt","rects":[[0.05,1.36,1.3,2.55]],"labelAt":[0.69,2.2]},{"id":"sink","name":"Khu lavabo","rects":[[1.3,0.95,2.75,2.55]],"labelAt":[1.75,1.75]},{"id":"hall","name":"Hành lang","rects":[[-0.9,-1.1,3.7,-0.05]],"labelAt":[1.3,-0.3]}],"floors":[{"rect":[0.05,1.36,1.26,2.55],"color":"#87A5C2","tile":true,"label":"Khu tắm ướt","labelAt":[0.66,1.92],"labelMaxWidth":1.0}],"walls":[{"from":[0,0],"to":[2.8,0],"openings":[{"type":"door","at":[1.7,2.52],"swing":1}]},{"from":[0,2.6],"to":[2.8,2.6],"openings":[{"type":"window","at":[0.4,1.1],"sill":1.35,"top":1.92}]},{"from":[0,0],"to":[0,2.6]},{"from":[2.8,0],"to":[2.8,2.6]},{"from":[1.285,1.48],"to":[1.285,2.55],"material":"glass","thickness":0.05,"height":1.85}],"furniture":[{"id":"toilet","name":"Bồn cầu","template":"toilet","at":[0.16,0.22]},{"id":"shower","name":"Cột sen tắm","template":"shower-column","at":[0.14,1.92],"movable":false},{"id":"vanity","name":"Tủ lavabo","template":"vanity","at":[2.08,1.42]},{"id":"mirror","name":"Gương tráng bạc","template":"mirror","at":[2.63,1.54],"movable":false},{"id":"console","name":"Kệ hành lang","template":"console-table","at":[1.9,-0.62]}],"devices":{"router":{"at":[1.4,-0.55,1.5],"tip":"Đặt router ngoài hành lang để an toàn điện; sóng 2,4 GHz xuyên cửa/vách mỏng vào nhà vệ sinh."},"laptop":{"at":[2.25,-0.47],"tip":"Laptop đặt trên kệ hành lang cạnh router, không mang vào vùng ẩm."},"nodes":[{"at":[-0.22,2.2,1.4],"tip":"Gắn mặt ngoài vách trái (phía phòng kế bên), cao 1,4 m: thiết bị khô ráo, tia CSI vẫn xuyên vách cắt khu tắm ướt."},{"at":[1.4,2.82,1.4],"tip":"Gắn mặt ngoài vách sau, đối diện router qua căn phòng nên tia CSI cắt dọc toàn bộ nhà vệ sinh."},{"at":[3.02,2.2,1.4],"tip":"Gắn mặt ngoài vách phải, khép tam giác phủ khu lavabo và lối cửa."},{"at":[-0.22,0.6,1.4],"tip":"Bo mở rộng M4: mặt ngoài vách trái gần bồn cầu, bắt ngã khi đứng dậy khỏi bồn cầu."},{"at":[3.02,0.6,1.4],"tip":"Bo mở rộng M5: mặt ngoài vách phải gần cửa, tăng số tia cắt lối ra vào."},{"at":[0.45,2.82,1.4],"tip":"Bo mở rộng M6: mặt ngoài vách sau sát khu tắm, phủ thêm góc vòi sen."}]},"outlets":[[-0.12,1.85,0.4],[1.0,2.72,0.4],[2.92,1.85,0.4],[2.4,-0.12,0.4]],"person":{"entry":[2.1,0.5],"patrol":[[2.05,0.35],[1.55,1.05],[0.9,1.85],[1.48,1.25],[1.2,0.72]]},"guide":[{"title":"Không đưa thiết bị vào vùng ướt","body":"Router, laptop và cả 3 bo đều ở ngoài nhà vệ sinh; sóng 2,4 GHz xuyên vách/cửa nên vẫn đo được biến động CSI bên trong."},{"title":"Bố trí đối diện router","body":"Router ở hành lang phía cửa, các bo gắn mặt ngoài 3 vách còn lại để tia CSI cắt ngang toàn bộ căn phòng."},{"title":"Hộp nhựa, không dùng kim loại","body":"Không gắn bo trong hộp kim loại hay sau gương tráng bạc vì gây phản xạ/che chắn sóng CSI."},{"title":"Phủ điểm nóng trơn trượt","body":"Các tia nên cắt cửa bước ra từ khu tắm và vùng đứng trước bồn cầu/lavabo; bật \"Bản đồ phủ\" để kiểm tra."}]}}}</script>
+  <!-- BUILTIN_LAYOUTS:END -->
+
+  <!-- BUILTIN_LAYOUTS:START — sinh tự động bởi tools/embed_layouts.py từ layouts/*.json, đừng sửa tay -->
+  <script type="application/json" id="builtin-layouts">{}</script>
+  <!-- BUILTIN_LAYOUTS:END -->
+
   <script>
     (() => {
       'use strict';
@@ -837,154 +876,327 @@
       ];
 
       // =======================================================================
-      // 1. ROOM PRESETS (non-overlapping AABB volumes)
+      // 1. LAYOUT REGISTRY — layouts/*.json (schema safewave.layout/v1) → compiled 3D scene
       // =======================================================================
-      const ROOM_PRESETS = {
-        bedroom: {
-          id: 'bedroom',
-          name: 'Phòng ngủ',
-          width: 4.2,
-          depth: 3.8,
-          minY: 0,
-          defaultYaw: -0.62,
-          defaultPitch: 0.64,
-          entry: { x: 3.50, y: 3.30 },
-          floorZones: [
-            { x0: 0.10, y0: 0.10, x1: 4.10, y1: 3.70, color: '#9EB3C8' },
-            { x0: 1.98, y0: 0.90, x1: 3.25, y1: 2.35, color: '#B4C7DA' }
-          ],
-          zones: [
-            { id: 'bed', name: 'Khu giường', rects: [[0.10, 0.10, 2.00, 2.40]], label: [1.05, 1.45] },
-            { id: 'desk', name: 'Khu bàn máy', rects: [[2.55, 0.10, 4.10, 1.70]], label: [3.35, 1.62] },
-            { id: 'center', name: 'Trung tâm phòng', rects: [[2.00, 0.10, 2.55, 1.70], [2.00, 1.70, 4.10, 2.80]], label: [3.05, 2.25] },
-            { id: 'rear', name: 'Khu phía cửa', rects: [[0.10, 2.40, 2.00, 3.70], [2.00, 2.80, 4.10, 3.70]], label: [1.70, 3.25] }
-          ],
-          doors: [{ x: 3.10, y: 3.70, width: 0.86, swingDir: -1 }],
-          outlets: [
-            { x: 2.66, y: 0.14, z: 0.36 }, { x: 0.14, y: 2.95, z: 0.36 }, { x: 2.15, y: 3.66, z: 0.36 },
-            { x: 4.06, y: 2.80, z: 0.36 }, { x: 0.14, y: 1.05, z: 0.36 }, { x: 1.70, y: 3.66, z: 0.36 }
-          ],
-          walls: [
-            B(0.00, 0.00, 1.15, WALL_T, 0, WALL_H, 'wall'),
-            B(1.15, 0.00, 2.65, WALL_T, 0, 0.72, 'wall'),
-            B(1.15, 0.02, 2.65, 0.08, 0.72, 1.85, 'window'),
-            B(2.65, 0.00, 4.20, WALL_T, 0, WALL_H, 'wall'),
-            B(0.00, WALL_T, WALL_T, 3.80, 0, WALL_H, 'wall'),
-            B(4.10, WALL_T, 4.20, 3.80, 0, WALL_H, 'wall'),
-            B(WALL_T, 3.70, 3.08, 3.80, 0, WALL_H, 'wall'),
-            B(3.98, 3.70, 4.10, 3.80, 0, WALL_H, 'wall')
-          ],
-          furniture: [
-            { id: 'bed', name: 'Giường đôi', parts: [
-              B(0.16, 0.16, 1.92, 0.28, 0.00, 0.92, 'furn-trim'),
-              B(0.16, 0.28, 1.92, 2.24, 0.00, 0.42, 'furn'),
-              B(0.20, 0.32, 0.96, 0.72, 0.42, 0.54, 'furn-soft'),
-              B(1.12, 0.32, 1.88, 0.72, 0.42, 0.54, 'furn-soft'),
-              B(0.18, 0.80, 1.90, 2.22, 0.42, 0.50, 'furn-soft')
-            ] },
-            { id: 'nightstand', name: 'Tủ đầu giường', parts: [B(2.04, 0.16, 2.52, 0.62, 0.00, 0.54, 'furn')] },
-            { id: 'desk', name: 'Bàn máy tính', parts: [
-              B(3.16, 0.16, 4.04, 0.58, 0.00, 0.68, 'furn-trim'),
-              B(3.16, 1.24, 4.04, 1.56, 0.00, 0.68, 'furn-trim'),
-              B(3.12, 0.16, 4.04, 1.56, 0.68, 0.74, 'furn')
-            ] },
-            { id: 'chair', name: 'Ghế làm việc', parts: [
-              B(2.66, 0.68, 3.08, 1.10, 0.00, 0.44, 'furn'),
-              B(2.66, 0.70, 2.74, 1.08, 0.44, 0.86, 'furn-soft')
-            ] },
-            { id: 'wardrobe', name: 'Tủ quần áo', parts: [B(0.16, 2.46, 0.74, 3.64, 0.00, 1.82, 'furn')] }
-          ],
-          router: { x: 3.55, y: 1.05, z: 1.25, tip: 'Router gia đình đặt thoáng trên kệ/bàn máy (1,2–1,5 m), không giấu trong hộc kín. Các ESP32-S3 thu CSI thụ động từ khung tin router phát ra.' },
-          laptop: { x: 3.60, y: 0.70 },
-          nodes: [
-            { x: 2.12, y: 0.24, z: 1.20, tip: 'Gắn tường cửa sổ cạnh tủ đầu giường (1,1–1,3 m). Dùng adapter 5 V cố định, không dùng pin để tránh sụt áp khi phát UDP.' },
-            { x: 0.24, y: 2.30, z: 1.20, tip: 'Gắn vách trái ngang cuối giường, tạo góc nhìn vuông góc với M1 để bắt biến động pha khi bước xuống giường.' },
-            { x: 2.85, y: 3.56, z: 1.20, tip: 'Gắn tường phía cửa ra vào, khép tam giác phủ trung tâm phòng; bo thứ ba giúp loại nhiễu khi chỉ 1 bo rung.' },
-            { x: 3.96, y: 2.30, z: 1.20, tip: 'Bo mở rộng M4 (ý tưởng 6 bo): tường phải, phủ lối đi giữa bàn máy và cửa.' },
-            { x: 0.24, y: 0.62, z: 1.30, tip: 'Bo mở rộng M5: tường trái phía trên đầu giường, lấp điểm mù khi ngã cạnh đầu giường.' },
-            { x: 1.25, y: 3.56, z: 1.20, tip: 'Bo mở rộng M6: tường trước cạnh tủ quần áo, phủ góc khuất phía sau cửa.' }
-          ],
-          walkPath: [
-            { x: 2.25, y: 1.25 }, { x: 2.45, y: 2.25 }, { x: 3.05, y: 2.85 }, { x: 1.85, y: 2.95 }, { x: 1.45, y: 2.50 }
-          ],
-          guide: [
-            { title: 'Xếp các bo thành tam giác lệch trục', body: 'Không đặt 3 ESP32-S3 thẳng hàng. Tam giác M1–M2–M3 giúp mọi hướng ngã đều cắt chéo ít nhất 2 tia CSI.' },
-            { title: 'Cao độ 1,1 m – 1,4 m', body: 'Lắp ngang tầm hông–ngực để thân người chắn vùng Fresnel giữa router và các bo thu.' },
-            { title: 'Cấp nguồn 5 V cố định', body: 'Cắm adapter 5 V liên tục gần chân tường. Thực nghiệm SafeWave ghi nhận lỗi rớt mạch chạy theo một cục pin khi đổi chéo.' },
-            { title: 'Giữ thoáng ăng-ten PCB', body: 'Không ốp mạch lên khung sắt tủ hay sau gương kim loại; chừa khoảng hở tường 1–2 cm.' }
-          ]
-        },
+      const LAYOUT_SCHEMA = 'safewave.layout/v1';
+      const MANIFEST_SCHEMA = 'safewave.manifest/v1';
+      const LAYOUTS = new Map();
+      const LAYOUT_ORDER = [];
+      const CATEGORY_LABEL = { house: 'Nhà ở', room: 'Phòng đơn', hospital: 'Bệnh viện', care: 'Viện dưỡng lão', custom: 'Tự nạp từ tệp' };
+      let layoutSource = 'none';
 
-        bathroom: {
-          id: 'bathroom',
-          name: 'Nhà vệ sinh',
-          width: 2.8,
-          depth: 2.6,
-          minY: -0.72,
-          defaultYaw: -0.58,
-          defaultPitch: 0.65,
-          entry: { x: 2.10, y: 0.50 },
-          floorZones: [
-            { x0: 0.00, y0: -0.72, x1: 2.80, y1: 0.00, color: '#BACCE0', label: 'Hành lang', labelX: 1.30, labelY: -0.50, maxW: 0.9 },
-            { x0: 0.10, y0: 0.10, x1: 2.70, y1: 2.50, color: '#9EB3C8' },
-            { x0: 0.12, y0: 1.36, x1: 1.26, y1: 2.48, color: '#87A5C2', tileGrid: true, label: 'Khu tắm ướt', labelX: 0.69, labelY: 1.92, maxW: 1.0 }
-          ],
-          zones: [
-            { id: 'door', name: 'Lối cửa ra vào', rects: [[1.30, 0.10, 2.70, 0.95]], label: [2.00, 0.60] },
-            { id: 'toilet', name: 'Khu bồn cầu', rects: [[0.10, 0.10, 1.30, 1.36]], label: [0.95, 1.05] },
-            { id: 'shower', name: 'Khu tắm ướt', rects: [[0.10, 1.36, 1.30, 2.50]], label: [0.69, 2.20] },
-            { id: 'sink', name: 'Khu lavabo', rects: [[1.30, 0.95, 2.70, 2.50]], label: [1.75, 1.75] },
-            { id: 'hall', name: 'Hành lang', rects: [[0.00, -0.72, 2.80, 0.00]], label: [1.30, -0.30] }
-          ],
-          doors: [{ x: 1.72, y: 0.10, width: 0.78, swingDir: 1 }],
-          outlets: [
-            { x: 2.64, y: 0.80, z: 0.45 }, { x: 0.14, y: 0.62, z: 0.45 }, { x: 1.95, y: 2.46, z: 0.45 }, { x: 1.45, y: 0.14, z: 0.45 }
-          ],
-          walls: [
-            B(0.00, 0.00, 1.70, WALL_T, 0, WALL_H, 'wall'),
-            B(2.52, 0.00, 2.80, WALL_T, 0, WALL_H, 'wall'),
-            B(0.00, WALL_T, WALL_T, 2.60, 0, WALL_H, 'wall'),
-            B(2.70, WALL_T, 2.80, 2.60, 0, WALL_H, 'wall'),
-            B(WALL_T, 2.50, 0.40, 2.60, 0, WALL_H, 'wall'),
-            B(0.40, 2.50, 1.10, 2.60, 0, 1.35, 'wall'),
-            B(0.40, 2.52, 1.10, 2.58, 1.35, 1.92, 'window'),
-            B(1.10, 2.50, 2.70, 2.60, 0, WALL_H, 'wall'),
-            B(1.26, 1.48, 1.31, 2.48, 0.00, 1.85, 'window')
-          ],
-          furniture: [
-            { id: 'toilet', name: 'Bồn cầu', parts: [
-              B(0.16, 0.22, 0.36, 0.86, 0.00, 0.78, 'furn-trim'),
-              B(0.36, 0.34, 0.74, 0.74, 0.00, 0.42, 'furn')
-            ] },
-            { id: 'shower', name: 'Cột sen tắm', movable: false, parts: [B(0.14, 1.92, 0.24, 2.12, 0.90, 1.82, 'furn-trim')] },
-            { id: 'vanity', name: 'Tủ lavabo', parts: [
-              B(2.08, 1.42, 2.64, 2.38, 0.00, 0.78, 'furn'),
-              B(2.14, 1.62, 2.56, 2.18, 0.78, 0.86, 'furn-soft')
-            ] },
-            { id: 'mirror', name: 'Gương tráng bạc', movable: false, parts: [B(2.63, 1.54, 2.68, 2.26, 1.05, 1.82, 'furn-screen')] },
-            { id: 'console', name: 'Kệ hành lang', parts: [B(1.90, -0.62, 2.65, -0.32, 0.00, 0.72, 'furn')] }
-          ],
-          router: { x: 0.62, y: -0.36, z: 1.50, tip: 'Đặt router ngoài hành lang hoặc phòng kế bên để an toàn điện; sóng 2,4 GHz xuyên cửa/vách mỏng vào nhà vệ sinh.' },
-          laptop: { x: 2.25, y: -0.47 },
-          nodes: [
-            { x: 2.52, y: 0.28, z: 1.35, tip: 'Gắn góc khô cạnh cửa vào (1,35 m), bọc hộp nhựa IP54 kín ẩm; không dùng hộp kim loại vì chắn sóng.' },
-            { x: 0.24, y: 1.18, z: 1.45, tip: 'Gắn vách khô giữa bồn cầu và vách kính tắm (1,45 m), đi dây 5 V trong ống gen kín.' },
-            { x: 2.52, y: 2.34, z: 1.45, tip: 'Gắn góc trên cạnh lavabo (1,45 m), khép tam giác phủ cửa vách tắm và khu trước bồn cầu.' },
-            { x: 1.05, y: 0.24, z: 1.40, tip: 'Bo mở rộng M4: tường sau bồn cầu, bắt ngã khi đứng dậy khỏi bồn cầu.' },
-            { x: 1.60, y: 2.40, z: 1.45, tip: 'Bo mở rộng M5: tường trước ngoài vách kính, phủ lối bước ra từ khu tắm ướt.' },
-            { x: 2.60, y: 1.12, z: 1.40, tip: 'Bo mở rộng M6: tường phải giữa cửa và lavabo, tăng số tia cắt vùng trơn trượt.' }
-          ],
-          walkPath: [
-            { x: 2.05, y: 0.35 }, { x: 1.55, y: 1.05 }, { x: 0.90, y: 1.85 }, { x: 1.48, y: 1.25 }, { x: 1.20, y: 0.72 }
-          ],
-          guide: [
-            { title: 'Router đặt ngoài vùng ướt', body: 'Giữ router 2,4 GHz ngoài hành lang; sóng xuyên tường/cửa vào các bo thu bên trong.' },
-            { title: 'Hộp nhựa chống ẩm IP54', body: 'Không dùng hộp kim loại hay gắn sau gương tráng bạc vì gây phản xạ/che chắn sóng CSI.' },
-            { title: 'Gắn 1,35 m – 1,50 m ở vùng khô', body: 'Đặt ngoài vách kính tắm, cách vòi sen ít nhất 1 m; adapter 5 V để nơi khô ráo.' },
-            { title: 'Phủ điểm nóng trơn trượt', body: 'Các tia CSI nên cắt ngang cửa bước ra từ khu tắm và vùng đứng trước bồn cầu/lavabo.' }
-          ]
-        }
+      // Furniture library. Local parts: [x0, y0, x1, y1, z0, z1, kind] inside footprint [0..w] × [0..d].
+      // A layout places a template with "at": [x, y] (world position of the footprint's min corner) and "rot": 0|90|180|270.
+      const FURNITURE_TEMPLATES = {
+        'bed-double': { w: 1.76, d: 2.08, parts: [[0, 0, 1.76, 0.12, 0, 0.92, 'furn-trim'], [0, 0.12, 1.76, 2.08, 0, 0.42, 'furn'], [0.04, 0.16, 0.80, 0.56, 0.42, 0.54, 'furn-soft'], [0.96, 0.16, 1.72, 0.56, 0.42, 0.54, 'furn-soft'], [0.02, 0.64, 1.74, 2.06, 0.42, 0.50, 'furn-soft']] },
+        'bed-single': { w: 1.0, d: 2.0, parts: [[0, 0, 1.0, 0.12, 0, 0.90, 'furn-trim'], [0, 0.12, 1.0, 2.0, 0, 0.42, 'furn'], [0.12, 0.16, 0.88, 0.52, 0.42, 0.54, 'furn-soft'], [0.02, 0.60, 0.98, 1.98, 0.42, 0.50, 'furn-soft']] },
+        'hospital-bed': { w: 1.0, d: 2.16, parts: [[0, 0, 1.0, 0.08, 0, 1.05, 'furn-trim'], [0, 0.08, 1.0, 2.08, 0, 0.55, 'furn'], [0, 2.08, 1.0, 2.16, 0, 0.80, 'furn-trim'], [0.04, 0.12, 0.96, 2.04, 0.55, 0.66, 'furn-soft'], [0.18, 0.16, 0.82, 0.48, 0.66, 0.76, 'furn-soft']] },
+        'nightstand': { w: 0.48, d: 0.46, parts: [[0, 0, 0.48, 0.46, 0, 0.54, 'furn']] },
+        'medical-cabinet': { w: 0.45, d: 0.45, parts: [[0, 0, 0.45, 0.45, 0, 0.82, 'furn-trim']] },
+        'wardrobe': { w: 0.58, d: 1.18, parts: [[0, 0, 0.58, 1.18, 0, 1.82, 'furn']] },
+        'desk': { w: 0.92, d: 1.40, parts: [[0.04, 0, 0.92, 0.42, 0, 0.68, 'furn-trim'], [0.04, 1.08, 0.92, 1.40, 0, 0.68, 'furn-trim'], [0, 0, 0.92, 1.40, 0.68, 0.74, 'furn']] },
+        'chair': { w: 0.42, d: 0.42, parts: [[0, 0, 0.42, 0.42, 0, 0.44, 'furn'], [0, 0.02, 0.08, 0.40, 0.44, 0.86, 'furn-soft']] },
+        'sofa': { w: 0.85, d: 2.0, parts: [[0, 0, 0.85, 2.0, 0, 0.42, 'furn'], [0, 0, 0.22, 2.0, 0.42, 0.85, 'furn-soft'], [0.22, 0, 0.85, 0.18, 0.42, 0.62, 'furn-trim'], [0.22, 1.82, 0.85, 2.0, 0.42, 0.62, 'furn-trim']] },
+        'coffee-table': { w: 0.6, d: 0.9, parts: [[0, 0, 0.6, 0.9, 0, 0.42, 'furn-soft']] },
+        'tv-console': { w: 0.40, d: 1.8, parts: [[0, 0, 0.40, 1.8, 0, 0.50, 'furn-trim'], [0.20, 0.35, 0.26, 1.45, 0.50, 1.15, 'furn-screen']] },
+        'dining-table': { w: 1.0, d: 0.9, parts: [[0.40, 0.35, 0.60, 0.55, 0, 0.70, 'furn-trim'], [0, 0, 1.0, 0.9, 0.70, 0.75, 'furn']] },
+        'kitchen-counter': { w: 2.2, d: 0.6, parts: [[0, 0, 2.2, 0.6, 0, 0.90, 'furn']] },
+        'fridge': { w: 0.65, d: 0.68, parts: [[0, 0, 0.65, 0.68, 0, 1.80, 'furn-soft']] },
+        'toilet': { w: 0.58, d: 0.64, parts: [[0, 0, 0.20, 0.64, 0, 0.78, 'furn-trim'], [0.20, 0.12, 0.58, 0.52, 0, 0.42, 'furn']] },
+        'vanity': { w: 0.56, d: 0.96, parts: [[0, 0, 0.56, 0.96, 0, 0.78, 'furn'], [0.06, 0.20, 0.48, 0.76, 0.78, 0.86, 'furn-soft']] },
+        'shower-column': { w: 0.10, d: 0.20, parts: [[0, 0, 0.10, 0.20, 0.90, 1.82, 'furn-trim']] },
+        'mirror': { w: 0.05, d: 0.72, parts: [[0, 0, 0.05, 0.72, 1.05, 1.82, 'furn-screen']] },
+        'console-table': { w: 0.75, d: 0.30, parts: [[0, 0, 0.75, 0.30, 0, 0.72, 'furn']] },
+        'shoe-cabinet': { w: 0.90, d: 0.35, parts: [[0, 0, 0.90, 0.35, 0, 1.0, 'furn']] }
       };
+
+      function num(v, fallback) { return (typeof v === 'number' && Number.isFinite(v)) ? v : fallback; }
+
+      function validateLayout(j) {
+        const errs = [];
+        const isNum = v => typeof v === 'number' && Number.isFinite(v);
+        const isVec = (v, n) => Array.isArray(v) && v.length === n && v.every(isNum);
+        if (!j || typeof j !== 'object' || Array.isArray(j)) return ['Tệp không phải một đối tượng JSON'];
+        if (j.schema !== LAYOUT_SCHEMA) errs.push(`"schema" phải là "${LAYOUT_SCHEMA}"`);
+        if (typeof j.id !== 'string' || !/^[a-z0-9][a-z0-9-]{1,48}$/.test(j.id)) errs.push('"id" chỉ gồm chữ thường, số và dấu gạch nối');
+        if (typeof j.name !== 'string' || !j.name.trim()) errs.push('Thiếu "name"');
+        if (!j.site || !isVec(j.site.bounds, 4)) errs.push('Thiếu "site.bounds" [x0, y0, x1, y1]');
+        if (!Array.isArray(j.rooms) || !j.rooms.length) errs.push('Cần ít nhất 1 phòng trong "rooms"');
+        else j.rooms.forEach((r, i) => {
+          if (!r || !isVec(r.rect, 4) || r.rect[2] <= r.rect[0] || r.rect[3] <= r.rect[1]) errs.push(`rooms[${i}].rect phải là [x0, y0, x1, y1] với x1 > x0, y1 > y0`);
+          if (!r || typeof r.name !== 'string') errs.push(`rooms[${i}] thiếu "name"`);
+        });
+        if (j.zones !== undefined) {
+          if (!Array.isArray(j.zones)) errs.push('"zones" phải là mảng');
+          else j.zones.forEach((z, i) => {
+            if (!z || typeof z.name !== 'string' || !Array.isArray(z.rects) || !z.rects.length || !z.rects.every(r => isVec(r, 4))) errs.push(`zones[${i}] cần "name" và "rects" [[x0, y0, x1, y1], …]`);
+          });
+        }
+        if (!Array.isArray(j.walls)) errs.push('Thiếu "walls"');
+        else j.walls.forEach((w, i) => {
+          if (!w || !isVec(w.from, 2) || !isVec(w.to, 2)) { errs.push(`walls[${i}] cần "from" và "to" [x, y]`); return; }
+          if (w.from[0] !== w.to[0] && w.from[1] !== w.to[1]) errs.push(`walls[${i}] phải song song trục x hoặc trục y`);
+          if (w.from[0] === w.to[0] && w.from[1] === w.to[1]) errs.push(`walls[${i}] có độ dài bằng 0`);
+          (w.openings || []).forEach((o, k) => {
+            if (!o || !isVec(o.at, 2) || o.at[1] <= o.at[0]) errs.push(`walls[${i}].openings[${k}].at cần [đầu, cuối] tăng dần`);
+            if (!o || !['door', 'window', 'opening'].includes(o.type)) errs.push(`walls[${i}].openings[${k}].type phải là door | window | opening`);
+          });
+        });
+        (j.floors || []).forEach((f, i) => { if (!f || !isVec(f.rect, 4)) errs.push(`floors[${i}].rect cần [x0, y0, x1, y1]`); });
+        (j.furniture || []).forEach((f, i) => {
+          if (!f || typeof f.id !== 'string') { errs.push(`furniture[${i}] thiếu "id"`); return; }
+          if (f.template) {
+            if (!FURNITURE_TEMPLATES[f.template]) errs.push(`furniture[${i}].template "${f.template}" không có trong thư viện mẫu`);
+            if (!isVec(f.at, 2)) errs.push(`furniture[${i}].at cần [x, y]`);
+            if (f.rot !== undefined && ![0, 90, 180, 270].includes(f.rot)) errs.push(`furniture[${i}].rot chỉ nhận 0, 90, 180, 270`);
+          } else if (!Array.isArray(f.parts) || !f.parts.length || !f.parts.every(p => Array.isArray(p) && p.length >= 6 && p.slice(0, 6).every(isNum))) {
+            errs.push(`furniture[${i}] cần "template" hoặc "parts" [[x0, y0, x1, y1, z0, z1, kind], …]`);
+          }
+        });
+        const dv = j.devices || {};
+        if (!dv.router || !isVec(dv.router.at, 3)) errs.push('Thiếu "devices.router.at" [x, y, z]');
+        if (!dv.laptop || !isVec(dv.laptop.at, 2)) errs.push('Thiếu "devices.laptop.at" [x, y]');
+        if (!Array.isArray(dv.nodes) || dv.nodes.length < 3) errs.push('"devices.nodes" cần ít nhất 3 bo ESP32-S3');
+        else dv.nodes.forEach((n, i) => { if (!n || !isVec(n.at, 3)) errs.push(`devices.nodes[${i}].at cần [x, y, z]`); });
+        if (!j.person || !isVec(j.person.entry, 2)) errs.push('Thiếu "person.entry" [x, y]');
+        if (!j.person || !Array.isArray(j.person.patrol) || j.person.patrol.length < 2 || !j.person.patrol.every(p => isVec(p, 2))) errs.push('"person.patrol" cần ít nhất 2 điểm [x, y]');
+        return errs;
+      }
+
+      function rotateLocalBox(p, w, d, rot) {
+        const tf = (x, y) => {
+          if (rot === 90) return [d - y, x];
+          if (rot === 180) return [w - x, d - y];
+          if (rot === 270) return [y, w - x];
+          return [x, y];
+        };
+        const a = tf(p[0], p[1]), b = tf(p[2], p[3]);
+        return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+      }
+
+      function boxesIntersect(a, b) {
+        const e = 0.002;
+        return a.x0 < b.x1 - e && a.x1 > b.x0 + e && a.y0 < b.y1 - e && a.y1 > b.y0 + e && a.z0 < b.z1 - e && a.z1 > b.z0 + e;
+      }
+
+      // Every wall box must be disjoint for the painter's topological sort: trim vertical pieces around
+      // horizontal ones (corners/T-junctions); for parallel overlaps trim the later piece.
+      function resolveWallOverlaps(boxes) {
+        for (let guard = 0; guard < 400; guard++) {
+          let hit = null;
+          for (let i = 0; i < boxes.length && !hit; i++) {
+            for (let j = i + 1; j < boxes.length; j++) {
+              if (boxesIntersect(boxes[i], boxes[j])) { hit = [i, j]; break; }
+            }
+          }
+          if (!hit) return;
+          const [i, j] = hit;
+          let keep = boxes[i], cutIdx = j;
+          if (boxes[i].axis === 'y' && boxes[j].axis === 'x') { keep = boxes[j]; cutIdx = i; }
+          const cut = boxes[cutIdx];
+          const k0 = cut.axis === 'x' ? 'x0' : 'y0';
+          const k1 = cut.axis === 'x' ? 'x1' : 'y1';
+          const pieces = [];
+          if (keep[k0] > cut[k0] + 1e-6) pieces.push({ ...cut, [k1]: keep[k0] });
+          if (keep[k1] < cut[k1] - 1e-6) pieces.push({ ...cut, [k0]: keep[k1] });
+          boxes.splice(cutIdx, 1, ...pieces);
+        }
+      }
+
+      function compileWalls(raw, H, T) {
+        const boxes = [];
+        const doors = [];
+        for (const w of raw.walls) {
+          const t = num(w.thickness, T);
+          const h = num(w.height, H);
+          const horizontal = w.from[1] === w.to[1];
+          const a0 = horizontal ? Math.min(w.from[0], w.to[0]) : Math.min(w.from[1], w.to[1]);
+          const a1 = horizontal ? Math.max(w.from[0], w.to[0]) : Math.max(w.from[1], w.to[1]);
+          const c = horizontal ? w.from[1] : w.from[0];
+          const kind = w.material === 'glass' ? 'window' : 'wall';
+          const ext = (horizontal && kind === 'wall') ? t / 2 : 0;
+          const mk = (s, e, z0, z1, k, thick) => horizontal
+            ? { x0: s, x1: e, y0: c - thick / 2, y1: c + thick / 2, z0, z1, kind: k, axis: 'x' }
+            : { x0: c - thick / 2, x1: c + thick / 2, y0: s, y1: e, z0, z1, kind: k, axis: 'y' };
+          const ops = (w.openings || []).slice().sort((p, q) => p.at[0] - q.at[0]);
+          let cursor = a0 - ext;
+          for (const o of ops) {
+            const s = Math.max(a0, o.at[0]);
+            const e = Math.min(a1, o.at[1]);
+            if (e <= s || s < cursor - 1e-6) continue;
+            if (s > cursor + 1e-6) boxes.push(mk(cursor, s, 0, h, kind, t));
+            if (o.type === 'window') {
+              const sill = clamp(num(o.sill, 0.9), 0, h);
+              const top = clamp(num(o.top, 1.85), sill + 0.1, h);
+              if (sill > 1e-6) boxes.push(mk(s, e, 0, sill, kind, t));
+              boxes.push(mk(s, e, sill, top, 'window', Math.min(t, 0.06)));
+              if (top < h - 1e-6) boxes.push(mk(s, e, top, h, kind, t));
+            } else if (o.type === 'door') {
+              const dir = o.swing === -1 ? -1 : (o.swing === 0 ? 0 : 1);
+              if (dir !== 0) {
+                const atEnd = o.hinge === 'end';
+                const hinge = atEnd ? e : s;
+                const sign = atEnd ? -1 : 1;
+                doors.push(horizontal
+                  ? { hx: hinge, hy: c + dir * t / 2, w: e - s, axis: 'x', dir, sign }
+                  : { hx: c + dir * t / 2, hy: hinge, w: e - s, axis: 'y', dir, sign });
+              }
+            }
+            cursor = e;
+          }
+          if (a1 + ext > cursor + 1e-6) boxes.push(mk(cursor, a1 + ext, 0, h, kind, t));
+        }
+        resolveWallOverlaps(boxes);
+        return { boxes, doors };
+      }
+
+      function compileFurniture(raw) {
+        return (raw.furniture || []).map((f, i) => {
+          let parts;
+          if (f.template) {
+            const t = FURNITURE_TEMPLATES[f.template];
+            const rot = f.rot || 0;
+            parts = t.parts.map(p => {
+              const r = rotateLocalBox(p, t.w, t.d, rot);
+              return { x0: f.at[0] + r[0], y0: f.at[1] + r[1], x1: f.at[0] + r[2], y1: f.at[1] + r[3], z0: p[4], z1: p[5], kind: p[6] || 'furn' };
+            });
+          } else {
+            parts = f.parts.map(p => ({
+              x0: Math.min(p[0], p[2]), y0: Math.min(p[1], p[3]), x1: Math.max(p[0], p[2]), y1: Math.max(p[1], p[3]),
+              z0: Math.min(p[4], p[5]), z1: Math.max(p[4], p[5]), kind: p[6] || 'furn'
+            }));
+          }
+          return { id: f.id || `item-${i}`, name: f.name || f.template || f.id, movable: f.movable !== false, template: f.template || null, at: f.at ? f.at.slice() : null, rot: f.rot || 0, parts };
+        });
+      }
+
+      function compileLayout(raw) {
+        const errs = validateLayout(raw);
+        if (errs.length) throw new Error(errs.slice(0, 5).join(' · '));
+        const H = num(raw.wallHeight, 2.05);
+        const T = num(raw.wallThickness, 0.10);
+        const half = T / 2;
+        const rooms = raw.rooms.map((r, i) => ({
+          id: r.id || `room-${i}`, name: r.name, type: r.type || 'room', rect: r.rect.slice(), floor: r.floor || '#9EB3C8',
+          monitor: r.monitor !== false, labelAt: Array.isArray(r.labelAt) ? r.labelAt.slice() : [(r.rect[0] + r.rect[2]) / 2, (r.rect[1] + r.rect[3]) / 2]
+        }));
+        const footprint = {
+          x0: Math.min(...rooms.map(r => r.rect[0])), y0: Math.min(...rooms.map(r => r.rect[1])),
+          x1: Math.max(...rooms.map(r => r.rect[2])), y1: Math.max(...rooms.map(r => r.rect[3]))
+        };
+        const sb = raw.site.bounds;
+        const bounds = {
+          x0: Math.min(sb[0], sb[2], footprint.x0 - 0.3), y0: Math.min(sb[1], sb[3], footprint.y0 - 0.3),
+          x1: Math.max(sb[0], sb[2], footprint.x1 + 0.3), y1: Math.max(sb[1], sb[3], footprint.y1 + 0.3)
+        };
+        const fit = {
+          x0: Math.max(bounds.x0, footprint.x0 - 0.6), y0: Math.max(bounds.y0, footprint.y0 - 0.6),
+          x1: Math.min(bounds.x1, footprint.x1 + 0.6), y1: Math.min(bounds.y1, footprint.y1 + 0.6)
+        };
+        const walls = compileWalls(raw, H, T);
+        const floorZones = rooms.map(r => ({
+          x0: r.rect[0] + half, y0: r.rect[1] + half, x1: r.rect[2] - half, y1: r.rect[3] - half,
+          color: r.floor, label: '', roomLabel: rooms.length > 1 ? r.name : '', labelX: r.labelAt[0], labelY: r.labelAt[1], maxW: (r.rect[2] - r.rect[0]) * 0.8
+        })).concat((raw.floors || []).map(f => ({
+          x0: Math.min(f.rect[0], f.rect[2]), y0: Math.min(f.rect[1], f.rect[3]), x1: Math.max(f.rect[0], f.rect[2]), y1: Math.max(f.rect[1], f.rect[3]),
+          color: f.color || '#B4C7DA', tileGrid: !!f.tile, label: f.label || '', roomLabel: '',
+          labelX: Array.isArray(f.labelAt) ? f.labelAt[0] : (f.rect[0] + f.rect[2]) / 2,
+          labelY: Array.isArray(f.labelAt) ? f.labelAt[1] : (f.rect[1] + f.rect[3]) / 2,
+          maxW: num(f.labelMaxWidth, 1.2)
+        })));
+        const zones = (Array.isArray(raw.zones) && raw.zones.length)
+          ? raw.zones.map((z, i) => ({ id: z.id || `zone-${i}`, name: z.name, rects: z.rects.map(r => r.slice()), label: Array.isArray(z.labelAt) ? z.labelAt.slice() : [(z.rects[0][0] + z.rects[0][2]) / 2, (z.rects[0][1] + z.rects[0][3]) / 2] }))
+          : rooms.map(r => ({ id: r.id, name: r.name, rects: [[r.rect[0] + half, r.rect[1] + half, r.rect[2] - half, r.rect[3] - half]], label: r.labelAt }));
+        const dv = raw.devices;
+        const cam = raw.camera || {};
+        return {
+          id: raw.id,
+          name: raw.name,
+          category: raw.category || 'custom',
+          description: raw.description || '',
+          raw,
+          wallH: H,
+          wallT: T,
+          bounds,
+          footprint,
+          fit,
+          siteGround: raw.site.ground || '#C3D3E4',
+          siteLabel: raw.site.label || '',
+          siteLabelAt: Array.isArray(raw.site.labelAt) ? raw.site.labelAt.slice() : [bounds.x0 + 0.8, bounds.y1 - 0.3],
+          rooms,
+          zones,
+          coverRects: rooms.filter(r => r.monitor).map(r => [r.rect[0] + half, r.rect[1] + half, r.rect[2] - half, r.rect[3] - half]),
+          floorZones,
+          walls: walls.boxes,
+          doors: walls.doors,
+          outlets: (raw.outlets || []).filter(o => Array.isArray(o) && o.length >= 3).map(o => ({ x: o[0], y: o[1], z: o[2] })),
+          furniture: compileFurniture(raw),
+          router: { x: dv.router.at[0], y: dv.router.at[1], z: dv.router.at[2], tip: dv.router.tip || 'Router Wi-Fi 2,4 GHz phát khung tin cho các bo thu CSI.' },
+          laptop: { x: dv.laptop.at[0], y: dv.laptop.at[1], tip: dv.laptop.tip || '' },
+          nodes: dv.nodes.slice(0, NODE_COLORS.length).map(n => ({ x: n.at[0], y: n.at[1], z: n.at[2], tip: n.tip || 'ESP32-S3 thu CSI thụ động từ router.' })),
+          entry: { x: raw.person.entry[0], y: raw.person.entry[1] },
+          walkPath: raw.person.patrol.map(p => ({ x: p[0], y: p[1] })),
+          guide: (raw.guide || []).filter(g => g && g.title).map(g => ({ title: String(g.title), body: String(g.body || '') })),
+          defaultYaw: num(cam.yaw, -0.62),
+          defaultPitch: clamp(num(cam.pitch, 0.64), 0.32, Math.PI / 2)
+        };
+      }
+
+      function registerLayout(raw, source) {
+        const scene = compileLayout(raw);
+        LAYOUTS.set(scene.id, scene);
+        const existing = LAYOUT_ORDER.find(l => l.id === scene.id);
+        if (existing) { existing.name = scene.name; existing.category = scene.category; existing.source = source; }
+        else LAYOUT_ORDER.push({ id: scene.id, name: scene.name, category: scene.category, source });
+        return scene;
+      }
+
+      function readBuiltinLayouts() {
+        const node = document.getElementById('builtin-layouts');
+        if (!node) return null;
+        try { return JSON.parse(node.textContent); } catch (err) { return null; }
+      }
+
+      async function loadLayoutRegistry() {
+        let manifest = null;
+        const errors = [];
+        try {
+          if (location.protocol === 'file:') throw new Error('mở trực tiếp bằng file://');
+          const res = await fetch('layouts/manifest.json', { cache: 'no-cache' });
+          if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
+          manifest = await res.json();
+          if (manifest.schema !== MANIFEST_SCHEMA || !Array.isArray(manifest.layouts)) throw new Error(`manifest phải có "schema": "${MANIFEST_SCHEMA}" và mảng "layouts"`);
+          const files = await Promise.all(manifest.layouts.map(async entry => {
+            const r = await fetch(`layouts/${entry.file}`, { cache: 'no-cache' });
+            if (!r.ok) throw new Error(`${entry.file} HTTP ${r.status}`);
+            return { entry, json: await r.json() };
+          }));
+          for (const { entry, json } of files) {
+            try { registerLayout(json, 'file'); } catch (err) { errors.push(`${entry.file}: ${err.message}`); }
+          }
+          if (!LAYOUTS.size) throw new Error('không tệp bố trí nào hợp lệ');
+          layoutSource = 'files';
+        } catch (err) {
+          const builtin = readBuiltinLayouts();
+          if (!builtin || !builtin.manifest || !builtin.layouts) throw new Error(`Không đọc được layouts/manifest.json (${err.message}) và thiếu bản nhúng dự phòng`);
+          LAYOUTS.clear();
+          LAYOUT_ORDER.length = 0;
+          manifest = builtin.manifest;
+          for (const entry of manifest.layouts) {
+            const json = builtin.layouts[entry.id];
+            if (!json) continue;
+            try { registerLayout(json, 'builtin'); } catch (e2) { errors.push(`${entry.file}: ${e2.message}`); }
+          }
+          layoutSource = 'builtin';
+          console.info('[SafeWave] Dùng bản cấu hình nhúng dự phòng:', err.message);
+        }
+        for (const e of errors) console.warn('[SafeWave] Lỗi tệp bố trí –', e);
+        const want = new URLSearchParams(location.search).get('layout');
+        if (want && LAYOUTS.has(want)) return { id: want, errors };
+        if (manifest && LAYOUTS.has(manifest.default)) return { id: manifest.default, errors };
+        if (LAYOUT_ORDER.length) return { id: LAYOUT_ORDER[0].id, errors };
+        throw new Error('Không có bố trí hợp lệ nào để hiển thị');
+      }
 
       // =======================================================================
       // 2. DOM REFERENCES & STATE
@@ -1001,13 +1213,13 @@
       const pushBannerEl = el('push-banner');
 
       const state = {
-        roomKey: 'bedroom',
+        layoutId: '',
         nodeMode: 3,
         viewMode: '3d',
-        yaw: ROOM_PRESETS.bedroom.defaultYaw,
-        pitch: ROOM_PRESETS.bedroom.defaultPitch,
-        targetYaw: ROOM_PRESETS.bedroom.defaultYaw,
-        targetPitch: ROOM_PRESETS.bedroom.defaultPitch,
+        yaw: -0.62,
+        pitch: 0.64,
+        targetYaw: -0.62,
+        targetPitch: 0.64,
         zoom: 1,
         targetZoom: 1,
         layers: { csi: true, coverage: false, power: false },
@@ -1121,7 +1333,7 @@
       // =======================================================================
       // 4. ROOM, DEVICES, FURNITURE & COLLISION
       // =======================================================================
-      const currentRoom = () => ROOM_PRESETS[state.roomKey];
+      const currentRoom = () => LAYOUTS.get(state.layoutId);
       const getRouter = () => state.devices.find(d => d.kind === 'router');
       const getNodes = () => state.devices.filter(d => d.kind === 'esp');
       function isOnline(n) { return n.powered || (state.simTime - n.lastSeen) < DET.offlineSec; }
@@ -1164,9 +1376,9 @@
         ];
       }
 
-      function roomBounds(allowHall) {
-        const r = currentRoom();
-        return { x0: 0.10, x1: r.width - 0.10, y0: (allowHall && r.minY < 0) ? r.minY + 0.06 : 0.10, y1: r.depth - 0.10 };
+      function roomBounds() {
+        const b = currentRoom().bounds;
+        return { x0: b.x0 + 0.06, x1: b.x1 - 0.06, y0: b.y0 + 0.06, y1: b.y1 - 0.06 };
       }
       function overlaps(a, b) {
         const e = 0.002;
@@ -1211,6 +1423,8 @@
           if (!res && sy !== 0) { mx = 0; my = sy; res = furnitureMoveOk(f, mx, my, ride); }
           if (!res) break;
           f.parts = res;
+          f.dx += mx;
+          f.dy += my;
           if (ride) { state.laptop.x += mx; state.laptop.y += my; }
         }
       }
@@ -1244,7 +1458,7 @@
         for (const z of currentRoom().zones) {
           for (const r of z.rects) if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return z;
         }
-        return { id: 'other', name: 'Ngoài vùng', rects: [], label: [x, y] };
+        return { id: 'other', name: 'Ngoài phòng', rects: [], label: [x, y] };
       }
       function zoneConfidence(x, y) {
         const z = zoneAt(x, y);
@@ -1281,11 +1495,15 @@
       }
 
       function loadRoom(key) {
-        const room = ROOM_PRESETS[key];
-        state.roomKey = key;
+        const room = LAYOUTS.get(key);
+        state.layoutId = key;
+        if (state.nodeMode > room.nodes.length) state.nodeMode = 3;
         state.devices = [{ id: 'router', kind: 'router', name: 'Router Wi-Fi 2,4 GHz', x: room.router.x, y: room.router.y, z: room.router.z, tip: room.router.tip }];
         for (let i = 0; i < state.nodeMode; i++) state.devices.push(makeNode(room, i));
-        state.furniture = room.furniture.map(f => ({ id: f.id, name: f.name, movable: f.movable !== false, parts: f.parts.map(p => ({ ...p })) }));
+        state.furniture = room.furniture.map(f => ({
+          id: f.id, name: f.name, movable: f.movable, template: f.template, at: f.at ? f.at.slice() : null, rot: f.rot,
+          dx: 0, dy: 0, parts: f.parts.map(p => ({ ...p }))
+        }));
         state.laptop = { x: room.laptop.x, y: room.laptop.y, z: 0 };
         state.laptop.z = supportZAt(state.laptop.x, state.laptop.y);
         const p = state.person;
@@ -1306,6 +1524,10 @@
       function setNodeMode(n) {
         if (n === state.nodeMode) return;
         const room = currentRoom();
+        if (n > room.nodes.length) {
+          showToast(`Bố trí "${room.name}" chỉ khai báo ${room.nodes.length} bo trong JSON`);
+          return;
+        }
         if (n > state.nodeMode) {
           for (let i = getNodes().length; i < n; i++) state.devices.push(makeNode(room, i));
         } else {
@@ -1347,27 +1569,33 @@
         const room = currentRoom();
         const router = getRouter();
         const online = onlineNodes();
-        const key = [state.roomKey, state.factor.toFixed(4), router.x.toFixed(2), router.y.toFixed(2)]
+        const key = [state.layoutId, state.factor.toFixed(4), router.x.toFixed(2), router.y.toFixed(2)]
           .concat(online.map(n => `${n.id}:${n.x.toFixed(2)},${n.y.toFixed(2)}`)).join('|');
         if (key === state.coverage.key) return state.coverage;
         const cs = 0.2;
         const cells = [];
         let tot = 0, multi = 0, any = 0;
         const thr = DET.impactBase * state.factor;
-        const x0 = 0.10, x1 = room.width - 0.10, y0 = 0.10, y1 = room.depth - 0.10;
-        for (let y = y0; y < y1 - 1e-6; y += cs) {
-          for (let x = x0; x < x1 - 1e-6; x += cs) {
-            const cx1 = Math.min(x + cs, x1), cy1 = Math.min(y + cs, y1);
-            const mx = (x + cx1) / 2, my = (y + cy1) / 2;
-            let hits = 0;
-            for (const n of online) if (linkPerturb(router, n, mx, my, 'fall') >= thr) hits++;
-            cells.push({ x0: x, y0: y, x1: cx1, y1: cy1, hits });
-            tot++;
-            if (hits >= 2) multi++;
-            if (hits >= 1) any++;
+        const perRoom = [];
+        room.rooms.filter(r => r.monitor).forEach((rm, ri) => {
+          const rc = room.coverRects[ri];
+          const stat = { name: rm.name, tot: 0, any: 0, multi: 0 };
+          for (let y = rc[1]; y < rc[3] - 1e-6; y += cs) {
+            for (let x = rc[0]; x < rc[2] - 1e-6; x += cs) {
+              const cx1 = Math.min(x + cs, rc[2]), cy1 = Math.min(y + cs, rc[3]);
+              const mx = (x + cx1) / 2, my = (y + cy1) / 2;
+              let hits = 0;
+              for (const n of online) if (linkPerturb(router, n, mx, my, 'fall') >= thr) hits++;
+              cells.push({ x0: x, y0: y, x1: cx1, y1: cy1, hits });
+              tot++;
+              stat.tot++;
+              if (hits >= 2) { multi++; stat.multi++; }
+              if (hits >= 1) { any++; stat.any++; }
+            }
           }
-        }
-        state.coverage = { key, cells, pctMulti: tot ? multi / tot : 0, pctAny: tot ? any / tot : 0 };
+          perRoom.push(stat);
+        });
+        state.coverage = { key, cells, perRoom, pctMulti: tot ? multi / tot : 0, pctAny: tot ? any / tot : 0 };
         return state.coverage;
       }
       function evaluateLayout() {
@@ -1380,15 +1608,36 @@
           }
         }
         if (minD < 0.75) return { ok: false, msg: `${pair} quá gần nhau (${vn(minD)} m) · nên tách ≥ 1 m` };
-        const hull = convexHull(nodes.map(n => ({ x: n.x, y: n.y })));
-        const area = hull.length >= 3 ? polyArea(hull) : 0;
-        if (nodes.length >= 3 && area < 0.9) return { ok: false, msg: 'Các bo gần thẳng hàng · kéo 1 bo lệch ra để tạo tam giác phủ' };
-        return { ok: true, msg: '', area };
+        const cov = ensureCoverage();
+        const weakest = cov.perRoom.reduce((w, r) => (!w || (r.tot && r.any / r.tot < w.any / w.tot)) ? r : w, null);
+        if (weakest && weakest.tot && weakest.any / weakest.tot < 0.6) {
+          return { ok: false, msg: `${weakest.name} chỉ ${Math.round(100 * weakest.any / weakest.tot)}% sàn có tia CSI · dời bo lại gần phòng này` };
+        }
+        return { ok: true, msg: '', weakest };
+      }
+      function segHitsBox(x0, y0, x1, y1, b) {
+        let t0 = 0, t1 = 1;
+        const dx = x1 - x0, dy = y1 - y0;
+        const clip = (p, q) => {
+          if (Math.abs(p) < 1e-12) return q >= 0;
+          const r = q / p;
+          if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+          else { if (r < t0) return false; if (r < t1) t1 = r; }
+          return true;
+        };
+        return clip(-dx, x0 - b.x0) && clip(dx, b.x1 - x0) && clip(-dy, y0 - b.y0) && clip(dy, b.y1 - y0) && t0 <= t1;
+      }
+      function wallsBetween(a, b) {
+        let count = 0;
+        for (const w of currentRoom().walls) {
+          if (w.kind === 'wall' && w.z0 < 0.3 && w.z1 > 1.5 && segHitsBox(a.x, a.y, b.x, b.y, w)) count++;
+        }
+        return count;
       }
       function rssiFor(n) {
         const r = getRouter();
         const d = dist3D(n, r);
-        const wall = (currentRoom().minY < 0 && r.y < 0 && n.y > 0) ? 6 : 0;
+        const wall = 4 * Math.min(3, wallsBetween(r, n));
         return Math.round(clamp(-31 - 30 * Math.log10(Math.max(1, d)) - wall + (n.rssiJ || 0), -85, -28));
       }
       function rateFor(n) {
@@ -1927,11 +2176,12 @@
       // =======================================================================
       function getCameraParams() {
         const room = currentRoom();
-        const minY = room.minY;
-        const cx = room.width * 0.5;
-        const cy = (minY + room.depth) * 0.5;
-        const diagSpan = Math.hypot(room.width, room.depth - minY);
-        const cz = WALL_H * 0.45;
+        const f = room.fit;
+        const cx = (f.x0 + f.x1) * 0.5;
+        const cy = (f.y0 + f.y1) * 0.5;
+        const diagSpan = Math.hypot(f.x1 - f.x0, f.y1 - f.y0);
+        const wallH = room.wallH;
+        const cz = wallH * 0.45;
         const safe = state.safe;
         const topSafe = safe.top + 6;
         const availH = Math.max(150, (safe.bottom - 10) - topSafe);
@@ -1939,8 +2189,8 @@
         const availW = Math.max(180, (safe.right - safe.left) - sidePad);
         const cosY = Math.cos(state.yaw), sinY = Math.sin(state.yaw);
         const sinP = Math.sin(state.pitch), cosP = Math.cos(state.pitch);
-        const projW = diagSpan + 0.75;
-        const projH = diagSpan * sinP + WALL_H * cosP + 0.85;
+        const projW = diagSpan + 0.4;
+        const projH = diagSpan * sinP + wallH * cosP + 0.6;
         const baseScale = Math.min(availW / projW, availH / projH) * state.zoom;
         const perspWeight = Math.max(0, 1 - Math.pow(Math.max(0, (state.pitch - 1.25) / 0.32), 1.5));
         const camDist = 28.0;
@@ -2206,9 +2456,9 @@
       }
 
       function drawFloor(room, project, camDir, sinP, baseScale) {
-        const y0 = room.minY;
-        const sb = [project(0, y0, -0.10), project(room.width, y0, -0.10), project(room.width, room.depth, -0.10), project(0, room.depth, -0.10)];
-        const st = [project(0, y0, 0), project(room.width, y0, 0), project(room.width, room.depth, 0), project(0, room.depth, 0)];
+        const b = room.bounds;
+        const sb = [project(b.x0, b.y0, -0.10), project(b.x1, b.y0, -0.10), project(b.x1, b.y1, -0.10), project(b.x0, b.y1, -0.10)];
+        const st = [project(b.x0, b.y0, 0), project(b.x1, b.y0, 0), project(b.x1, b.y1, 0), project(b.x0, b.y1, 0)];
         ctx.save();
         ctx.shadowColor = 'rgba(26, 58, 102, 0.16)';
         ctx.shadowBlur = 30;
@@ -2221,6 +2471,19 @@
           if (camDir.y >= 0) fillPoly([sb[3], sb[2], st[2], st[3]], '#71879E', 'rgba(255,255,255,0.22)', 0.7);
           else fillPoly([sb[0], sb[1], st[1], st[0]], '#71879E', 'rgba(255,255,255,0.22)', 0.7);
         }
+        fillPoly(st, room.siteGround, 'rgba(255,255,255,0.45)', 0.8);
+        if (room.siteLabel) {
+          const pl = project(room.siteLabelAt[0], room.siteLabelAt[1], 0.004);
+          ctx.save();
+          ctx.font = `600 ${clamp(baseScale * 0.10, 9, 11).toFixed(1)}px "Inter", system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = 'rgba(22, 38, 60, 0.55)';
+          ctx.fillText(room.siteLabel, pl.x, pl.y);
+          ctx.restore();
+        }
+        const fp = room.footprint;
+        fillPoly([project(fp.x0, fp.y0, 0.001), project(fp.x1, fp.y0, 0.001), project(fp.x1, fp.y1, 0.001), project(fp.x0, fp.y1, 0.001)], '#8FA4BA', null);
         for (const z of room.floorZones) {
           fillPoly([project(z.x0, z.y0, 0), project(z.x1, z.y0, 0), project(z.x1, z.y1, 0), project(z.x0, z.y1, 0)], z.color, 'rgba(255,255,255,0.38)', 0.8);
           if (z.tileGrid) {
@@ -2248,25 +2511,38 @@
             ctx.fillText(z.label, pc.x, pc.y, Math.max(46, z.maxW * baseScale));
             ctx.restore();
           }
+          if (z.roomLabel && !state.layers.coverage) {
+            const pc = project(z.labelX, z.labelY, 0.005);
+            const fs = clamp(baseScale * 0.13, 10, 12.5);
+            ctx.save();
+            ctx.font = `700 ${fs.toFixed(1)}px "Inter", system-ui, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'rgba(19, 34, 56, 0.58)';
+            ctx.fillText(z.roomLabel, pc.x, pc.y, Math.max(52, z.maxW * baseScale));
+            ctx.restore();
+          }
         }
       }
 
       function drawDoors(room, project) {
         for (const d of room.doors) {
+          const at = (a, r) => d.axis === 'x'
+            ? project(d.hx + d.sign * Math.cos(a) * r, d.hy + d.dir * Math.sin(a) * r, 0.008)
+            : project(d.hx + d.dir * Math.sin(a) * r, d.hy + d.sign * Math.cos(a) * r, 0.008);
           ctx.save();
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
           ctx.lineWidth = 1.2;
           ctx.setLineDash([4, 3]);
           ctx.beginPath();
           for (let i = 0; i <= 18; i++) {
-            const a = (i / 18) * Math.PI * 0.5;
-            const p = project(d.x + Math.cos(a) * d.width, d.y + d.swingDir * Math.sin(a) * d.width, 0.006);
+            const p = at((i / 18) * Math.PI * 0.5, d.w);
             if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
           }
           ctx.stroke();
           ctx.setLineDash([]);
-          const h = project(d.x, d.y, 0.008);
-          const o = project(d.x, d.y + d.swingDir * d.width * 0.88, 0.008);
+          const h = project(d.hx, d.hy, 0.008);
+          const o = at(Math.PI * 0.5, d.w * 0.88);
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
           ctx.lineWidth = 2.4;
           ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(o.x, o.y); ctx.stroke();
@@ -2300,7 +2576,7 @@
         const items = [['#10B981', '≥ 2 bo'], ['#F59E0B', '1 bo'], ['#E11D48', 'Điểm mù']];
         ctx.save();
         ctx.font = '700 11px "Inter", system-ui, sans-serif';
-        const label = `Phủ ≥ 2 bo: ${Math.round(cov.pctMulti * 100)}%`;
+        const label = `Có tia ${Math.round(cov.pctAny * 100)}% · ≥ 2 bo ${Math.round(cov.pctMulti * 100)}%`;
         let w = ctx.measureText(label).width + 22;
         for (const it of items) w += ctx.measureText(it[1]).width + 24;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
@@ -2420,11 +2696,13 @@
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           drawPillTag((a.x + b.x) / 2, (a.y + b.y) / 2, label, 'rgba(255, 255, 255, 0.94)', '#13315C');
         };
-        const dimY = camDir.y >= -0.05 ? room.depth + 0.28 : room.minY - 0.28;
-        const dimX = camDir.x >= 0.05 ? room.width + 0.30 : -0.30;
-        drawDim(0, dimY, room.width, dimY, `Rộng ${vn(room.width, 1)} m`);
-        drawDim(dimX, 0, dimX, room.depth, `Dài ${vn(room.depth, 1)} m`);
+        const fp = room.footprint;
+        const dimY = camDir.y >= -0.05 ? fp.y1 + 0.32 : fp.y0 - 0.32;
+        const dimX = camDir.x >= 0.05 ? fp.x1 + 0.34 : fp.x0 - 0.34;
+        drawDim(fp.x0, dimY, fp.x1, dimY, `Rộng ${vn(fp.x1 - fp.x0, 1)} m`);
+        drawDim(dimX, fp.y0, dimX, fp.y1, `Dài ${vn(fp.y1 - fp.y0, 1)} m`);
         for (const dev of getNodes()) {
+          if (!room.outlets.length) break;
           let outlet = room.outlets[0], best = Infinity;
           for (const o of room.outlets) {
             const d = dist2D(dev.x, dev.y, o.x, o.y);
@@ -2772,6 +3050,7 @@
           k = ['Vị trí X · Y', 'Mặt đặt', 'Tới router'];
           v = [`${vn(L.x)} · ${vn(L.y)} m`, L.z > 0 ? `${vn(L.z)} m` : 'Sàn nhà', `${vn(dist3D(laptopPoint(), getRouter()))} m`];
           status = 'Máy chủ Rust nhận UDP từ các bo, giữ mẫu 10 Hz, chạy bộ dò 6 bước, 2 mô hình RF ngữ cảnh và gửi Telegram.';
+          if (currentRoom().laptop.tip) status += ` ${currentRoom().laptop.tip}`;
           actions = [{ act: 'opendash', label: 'Mở bảng điều khiển', cls: 'primary' }];
           tip = 'Kéo laptop để đặt lên bàn, kệ hoặc sàn; laptop tự đặt lên mặt đồ vật bên dưới và không xuyên qua vật khác.';
         } else if (sel.type === 'person') {
@@ -2821,8 +3100,8 @@
         const p = state.person;
         el('btn-view-3d').classList.toggle('is-active', state.viewMode === '3d');
         el('btn-view-top').classList.toggle('is-active', state.viewMode === 'top');
-        el('btn-room-bedroom').classList.toggle('is-soft-active', state.roomKey === 'bedroom');
-        el('btn-room-bathroom').classList.toggle('is-soft-active', state.roomKey === 'bathroom');
+        el('layout-select').value = state.layoutId;
+        el('btn-n6').disabled = !currentRoom() || currentRoom().nodes.length < 6;
         el('btn-n3').classList.toggle('is-soft-active', state.nodeMode === 3);
         el('btn-n6').classList.toggle('is-soft-active', state.nodeMode === 6);
         el('layer-csi').classList.toggle('is-active', state.layers.csi);
@@ -2866,7 +3145,7 @@
           if (!geo.ok) { cls += ' is-warn'; text = geo.msg; }
           else {
             if (on < N) cls += ' is-warn';
-            text = `${on}/${N} bo trực tuyến · Phủ ≥ 2 bo: ${Math.round(cov.pctMulti * 100)}% sàn${N === 6 ? ' · ý tưởng 6 bo' : ''}`;
+            text = `${on}/${N} bo · sàn có tia CSI ${Math.round(cov.pctAny * 100)}% · ≥ 2 bo ${Math.round(cov.pctMulti * 100)}%${N === 6 ? ' · ý tưởng 6 bo' : ''}`;
           }
         }
         if (badge.className !== cls) badge.className = cls;
@@ -2999,7 +3278,7 @@
 
       function buildNodeList() {
         const nodes = getNodes();
-        const key = state.roomKey + ':' + nodes.map(n => n.id).join(',');
+        const key = state.layoutId + ':' + nodes.map(n => n.id).join(',');
         if (key === buildNodeListKey) return;
         buildNodeListKey = key;
         el('node-list').innerHTML = nodes.map(n => `
@@ -3037,6 +3316,9 @@
         drawCsiChart();
       }
       function updateSettingsTab() {
+        const room = currentRoom();
+        const src = layoutSource === 'files' ? 'nạp từ layouts/*.json' : (layoutSource === 'builtin' ? 'bản nhúng dự phòng (chạy qua server để đọc tệp JSON)' : '—');
+        el('layout-source').textContent = room ? `Đang dùng "${room.name}" (${room.id}) · ${src} · ${LAYOUT_ORDER.length} bố trí` : src;
         for (const b of el('seg-countdown').querySelectorAll('.seg-btn')) b.classList.toggle('is-active', Number(b.dataset.cd) === state.countdownTotal);
         for (const b of el('seg-speed').querySelectorAll('.seg-btn')) b.classList.toggle('is-active', Number(b.dataset.speed) === state.simSpeed);
         el('set-sound').checked = state.settings.sound;
@@ -3061,7 +3343,7 @@
       }
       function renderGuide() {
         const room = currentRoom();
-        const key = `${state.roomKey}:${state.nodeMode}`;
+        const key = `${state.layoutId}:${state.nodeMode}`;
         if (key === guideKey) return;
         guideKey = key;
         const items = USAGE_GUIDE.map(g => ({ ...g, ext: false }))
@@ -3358,6 +3640,7 @@
       let lastPinchDist = null;
 
       canvas.addEventListener('pointerdown', e => {
+        if (!state.layoutId) return;
         ensureAudio();
         const pt = getCanvasPoint(e);
         activePointers.set(e.pointerId, pt);
@@ -3440,10 +3723,9 @@
         if (drag.kind === 'device') {
           const d = state.devices.find(x => x.id === drag.id);
           if (!d) return;
-          const room = currentRoom();
-          const minY = d.kind === 'router' ? room.minY + 0.10 : 0.16;
-          d.x = clamp(tx, 0.16, room.width - 0.16);
-          d.y = clamp(ty, minY, room.depth - 0.16);
+          const b = roomBounds();
+          d.x = clamp(tx, b.x0 + 0.06, b.x1 - 0.06);
+          d.y = clamp(ty, b.y0 + 0.06, b.y1 - 0.06);
         } else if (drag.kind === 'person') {
           const p = state.person;
           const c = clampPersonPos(tx, ty);
@@ -3515,9 +3797,10 @@
         state.targetYaw = mode === 'top' ? 0 : room.defaultYaw;
         syncButtons();
       }
-      function switchRoom(key) {
-        if (key === state.roomKey) return;
-        loadRoom(key);
+      function switchLayout(id, force) {
+        if (!LAYOUTS.has(id)) { showToast(`Không tìm thấy bố trí "${id}"`); return; }
+        if (id === state.layoutId && !force) return;
+        loadRoom(id);
         const room = currentRoom();
         state.targetYaw = state.viewMode === 'top' ? 0 : room.defaultYaw;
         state.targetPitch = state.viewMode === 'top' ? Math.PI * 0.5 : room.defaultPitch;
@@ -3525,21 +3808,86 @@
         selectObject(null);
         buildNodeListKey = '';
         guideKey = '';
-        logEvent(`Chuyển sang mô hình ${room.name}`, 'info');
+        const url = new URL(location.href);
+        url.searchParams.set('layout', id);
+        try { history.replaceState(null, '', url); } catch (err) { /* file:// or sandboxed iframe */ }
+        logEvent(`Chuyển sang bố trí "${room.name}"`, 'info');
         showToast(`Đã chuyển sang ${room.name}`);
         syncButtons();
+      }
+      function populateLayoutSelect() {
+        const sel = el('layout-select');
+        const groups = new Map();
+        for (const l of LAYOUT_ORDER) {
+          if (!groups.has(l.category)) groups.set(l.category, []);
+          groups.get(l.category).push(l);
+        }
+        sel.innerHTML = [...groups.entries()].map(([cat, items]) =>
+          `<optgroup label="${escapeHtml(CATEGORY_LABEL[cat] || cat)}">${items.map(l => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.name)}${l.source === 'upload' ? ' (tệp)' : ''}</option>`).join('')}</optgroup>`
+        ).join('');
+        sel.value = state.layoutId;
+      }
+      const r2 = v => Math.round(v * 100) / 100;
+      function exportCurrentLayout() {
+        const room = currentRoom();
+        const out = JSON.parse(JSON.stringify(room.raw));
+        const router = getRouter();
+        out.devices.router.at = [r2(router.x), r2(router.y), r2(router.z)];
+        out.devices.laptop.at = [r2(state.laptop.x), r2(state.laptop.y)];
+        const live = getNodes();
+        out.devices.nodes = room.nodes.map((n, i) => {
+          const src = room.raw.devices.nodes[i] || {};
+          const cur = live[i];
+          return { ...src, at: cur ? [r2(cur.x), r2(cur.y), r2(cur.z)] : [n.x, n.y, n.z] };
+        });
+        out.furniture = state.furniture.map(f => {
+          const src = (room.raw.furniture || []).find(x => x.id === f.id) || { id: f.id, name: f.name };
+          if (f.template && f.at) return { ...src, at: [r2(f.at[0] + f.dx), r2(f.at[1] + f.dy)] };
+          const copy = { ...src };
+          delete copy.template;
+          copy.parts = f.parts.map(p => [r2(p.x0), r2(p.y0), r2(p.x1), r2(p.y1), r2(p.z0), r2(p.z1), p.kind]);
+          return copy;
+        });
+        const blob = new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${out.id}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        logEvent(`Đã xuất cấu hình hiện tại ra tệp ${out.id}.json`, 'ok');
+        showToast(`Đã tải ${out.id}.json – chép vào thư mục layouts/ để dùng lâu dài`);
+      }
+      async function importLayoutFile(file) {
+        try {
+          const json = JSON.parse(await file.text());
+          const scene = registerLayout(json, 'upload');
+          populateLayoutSelect();
+          switchLayout(scene.id, true);
+          logEvent(`Đã nạp bố trí "${scene.name}" từ tệp ${file.name}`, 'ok');
+        } catch (err) {
+          showToast(`Tệp cấu hình lỗi: ${err.message}`);
+          logEvent(`Không nạp được ${file.name}: ${err.message}`, 'danger');
+        }
       }
 
       el('btn-view-3d').addEventListener('click', () => setViewMode('3d'));
       el('btn-view-top').addEventListener('click', () => setViewMode('top'));
-      el('btn-room-bedroom').addEventListener('click', () => switchRoom('bedroom'));
-      el('btn-room-bathroom').addEventListener('click', () => switchRoom('bathroom'));
+      el('layout-select').addEventListener('change', e => switchLayout(e.target.value));
+      el('btn-layout-export').addEventListener('click', exportCurrentLayout);
+      el('btn-layout-import').addEventListener('click', () => el('layout-file').click());
+      el('layout-file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (file) importLayoutFile(file);
+        e.target.value = '';
+      });
       el('btn-n3').addEventListener('click', () => setNodeMode(3));
       el('btn-n6').addEventListener('click', () => setNodeMode(6));
       el('btn-zoom-in').addEventListener('click', () => { state.targetZoom = clamp(state.targetZoom * 1.15, 0.6, 2.2); });
       el('btn-zoom-out').addEventListener('click', () => { state.targetZoom = clamp(state.targetZoom * 0.87, 0.6, 2.2); });
       el('btn-reset').addEventListener('click', () => {
-        const key = state.roomKey;
+        const key = state.layoutId;
         loadRoom(key);
         setViewMode(state.viewMode);
         state.targetZoom = 1;
@@ -3685,7 +4033,6 @@
       // =======================================================================
       // 16. INIT & ANIMATION LOOP
       // =======================================================================
-      loadRoom('bedroom');
       if (window.innerWidth >= 1280 && window.innerHeight >= 680) {
         state.panels.dash = true;
         state.panels.phone = true;
@@ -3696,13 +4043,6 @@
         ro.observe(bottomDockEl);
       }
       window.addEventListener('resize', handleResize);
-      handleResize();
-      syncPanels();
-      syncButtons();
-      setDashTab('monitor');
-      renderChat();
-      logEvent('Khởi động mô phỏng SafeWave: 1 router, 3 bo ESP32-S3, laptop trung tâm', 'info');
-      setTimeout(() => showToast('Kéo người/thiết bị để di chuyển · chạm sàn: đi tới · chạm đúp: té tại đó'), 600);
 
       let lastFrame = performance.now();
       function tick(now) {
@@ -3728,7 +4068,35 @@
         render();
         requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+
+      async function bootstrap() {
+        handleResize();
+        let boot;
+        try {
+          boot = await loadLayoutRegistry();
+        } catch (err) {
+          el('geo-badge').className = 'geometry-badge is-fall';
+          el('geo-text').textContent = `Không nạp được cấu hình bố trí: ${err.message}`;
+          console.error('[SafeWave]', err);
+          return;
+        }
+        loadRoom(boot.id);
+        const room = currentRoom();
+        state.yaw = state.targetYaw = room.defaultYaw;
+        state.pitch = state.targetPitch = room.defaultPitch;
+        populateLayoutSelect();
+        handleResize();
+        syncPanels();
+        syncButtons();
+        setDashTab('monitor');
+        renderChat();
+        logEvent(`Khởi động mô phỏng SafeWave · bố trí "${room.name}" (${layoutSource === 'files' ? 'nạp từ layouts/*.json' : 'bản nhúng dự phòng'})`, 'info');
+        for (const e of boot.errors) logEvent(`Lỗi tệp bố trí – ${e}`, 'danger');
+        setTimeout(() => showToast('Kéo người/thiết bị để di chuyển (cả ra ngoài phòng) · chạm sàn: đi tới · chạm đúp: té tại đó'), 600);
+        lastFrame = performance.now();
+        requestAnimationFrame(tick);
+      }
+      bootstrap();
     })();
   </script>
 </body>
